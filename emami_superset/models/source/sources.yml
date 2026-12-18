@@ -1,0 +1,82 @@
+version: 2
+
+
+sources:
+  - name: bronze
+    schema: Emami_OneApp_Migration #Emami_OneApp_Migration
+
+
+    tables:
+
+      # Store
+      - name: Master_Store
+      - name: Master_City
+      - name: Master_State
+      - name: Master_Region
+      - name: Master_Country
+      - name: Master_Channel
+      - name: Master_Chain
+      - name: Master_StoreType
+      - name: Master_StoreCategory
+      - name: Master_StoreClass
+      - name: Master_Distributor
+      - name: Master_SalesTerritoryLayerOne
+      - name: Master_SalesTerritoryLayerTwo
+      - name: Master_SalesTerritoryLayerThree
+      - name: Master_SalesTerritoryLayerFour
+      - name: Master_ShareOfShelfDefinition
+
+      # Employee
+      - name: AspNetUsers
+      - name: Master_Designation
+      - name: Right_Master
+      # Non Working Reason
+      - name : Master_NonWorkingReason
+      # Fact- coverage
+      - name : T_StoreCoverage
+      - name : T_StockSingleKPI
+      - name : T_ShareOfShelfHeader
+      - name : T_ShareOfShelfChild
+      - name : Mapping_JourneyPlan
+      - name : Mapping_StoreShareOfShelfTarget
+      # Paid Visibility KPI sources.
+      - name: T_Visibility
+      - name: Master_VisibilityDefinition
+      - name: Master_Menu
+      - name: Master_Visibility
+      - name: T_VisibilityImages
+      - name: Master_VisibilityReason
+      - name: T_VisibilityQuestion
+      - name: Master_VisibilityQuestion
+      - name: Master_Category
+      - name: Master_SubCategory
+      - name: Master_Brand
+      - name: Master_SubBrand
+      - name: T_AdditionalVisibility
+      - name: Master_Display 
+
+
+
+
+
+
+  - name: silver
+    schema: Emami_BI
+
+    tables:
+
+      # Dimensions
+      - name: dim_store
+
+      # Employee Dimensions
+      - name: dim_employee
+
+      # Other Dimensions
+      - name: dim_nonworkingreason
+      - name: dim_date
+
+      - name: int_actual_visits
+      - name: int_coverage
+      - name: int_planned_visits
+      - name: int_executed_visits
+

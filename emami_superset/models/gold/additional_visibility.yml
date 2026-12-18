@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: fct_additional_visibility
+    description: One present Additional Visibility item per source ID and visit, with optional store, employee, brand, and display lookups.
+    columns:
+      - name: additional_visibility_id
+        description: Source T_AdditionalVisibility.Id. Exact duplicate copies are collapsed before modeling.
+        data_tests:
+          - not_null
+          - unique
+      - name: visit_date
+        description: Visit date from T_StoreCoverage, linked by MID.
+        data_tests:
+          - not_null
+      - name: store_id
+        description: Store key from the visit coverage row; unmatched dimension records remain visible.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_store')
+                field: store_id
+              config:
+                severity: warn
+      - name: emp_id
+        description: Employee key from the visit coverage row; unmatched dimension records remain visible.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_employee')
+                field: emp_id
+              config:
+                severity: warn
+      - name: brand_id
+        description: Optional source brand key. Missing or unmatched brand values remain visible.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_brand')
+                field: brand_id
+              config:
+                severity: warn
+      - name: display_id
+        description: Optional source display key. Missing or unmatched display values remain visible.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_display')
+                field: display_id
+              config:
+                severity: warn
+      - name: present
+        description: Only present rows are included by source logic.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Y']
+      - name: has_image
+        description: 1 when the source ImageUrl is nonempty, otherwise 0.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+
+  - name: rpt_additional_visibility
+    description: Superset report rows for the Additional Visibility KPI, from 2026-01-01 through today.
+    columns:
+      - name: additional_visibility_id
+        description: Unique Additional Visibility item identifier.
+        data_tests:
+          - not_null
+          - unique

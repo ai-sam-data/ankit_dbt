@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: additional_visibility
+    schema: Emami_OneApp_Migration
+    tables:
+      - name: T_AdditionalVisibility
+      - name: Master_Display

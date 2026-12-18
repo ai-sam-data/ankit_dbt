@@ -1,0 +1,24 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# dbt local state and generated files
+**/target/
+**/dbt_packages/
+**/logs/
+**/.uv-cache/
+
+# Local connection settings and credentials
+**/profiles.yml
+**/profilesPS.yml
+**/.user.yml
+
+# Editor settings
+**/.vscode/
